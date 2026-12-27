@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wild &amp; Ordinary</title>
+<meta name="claude:search" content="A photography portfolio website called Wild & Ordinary. Visitors browse wildlife, street and landscape photos, filter by category and open a larger view. Elegant travel-site style in forest green and gold.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#faf8f3;--card:#fff;--ink:#1d261f;--green:#1f3d2b;--gold:#9a7209;--on:#f5efe0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#121a15;--card:#1c261f;--ink:#eee9dc;--gold:#d9b34a}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#121a15;--card:#1c261f;--ink:#eee9dc;--gold:#d9b34a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 Figtree,system-ui,sans-serif}
+h1,h2,.logo{font-family:Fraunces,Georgia,serif;font-weight:500;line-height:1.15}
+a{color:inherit}
+nav,section,footer{max-width:1000px;margin:auto;padding:20px}
+nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+nav a{text-decoration:none;margin-left:14px}
+.logo{font-size:1.25rem}
+.hero{max-width:1000px;margin:auto;padding:90px 24px;border-radius:18px;text-align:center;color:#14251b;background:linear-gradient(#cfdde4,#e9e2d0 60%,#a9bfae)}
+h1{font-size:clamp(2rem,8vw,3.6rem);margin:0 0 12px}
+.btn,button{font:600 14px Figtree,system-ui,sans-serif;border:1px solid var(--green);border-radius:30px;padding:10px 18px;background:var(--green);color:var(--on);text-decoration:none;cursor:pointer;display:inline-block}
+.chip{background:transparent;color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--green);color:var(--on)}
+#filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.photo{aspect-ratio:4/5;border:0;border-radius:14px;padding:12px;display:flex;align-items:flex-end;text-align:left;color:#fff;background-size:cover;background-position:center;text-shadow:0 1px 4px #000}
+dialog{border:0;border-radius:16px;padding:14px;width:min(92vw,640px);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:#000b}
+#big{height:60vh;border-radius:10px;background-size:contain;background-position:center;background-repeat:no-repeat}
+.band{background:var(--green);color:var(--on);text-align:center;border-radius:18px}
+.band .btn{background:var(--on);color:var(--green)}
+footer{color:var(--gold)}
+</style>
+</head>
+<body>
+<nav><span class="logo">Wild &amp; Ordinary</span><div><a href="#gallery">Gallery</a><a href="#about">About</a></div></nav>
+<header class="hero"><h1>Moments through my lens</h1><p>Wildlife, street and landscape photography</p><a class="btn" href="#gallery">View gallery</a></header>
+<section id="gallery"><h2>Featured photographs</h2><div id="filters"></div><div id="grid"></div></section>
+<section id="about"><h2>About</h2><p>I’m Himanshu Hembram. I photograph wild places, busy streets and open landscapes.</p></section>
+<footer>Wild &amp; Ordinary by Himanshu Hembram. Instagram: <a href="https://instagram.com/_h_hembram" target="_blank" rel="noopener">@_h_hembram</a></footer>
+<dialog id="view"><div id="big"></div><p id="cap"></p><form method="dialog"><button>Close</button></form></dialog>
+<script>
+// YAHAN APNI PHOTOS DAALEIN: src mein photo ka file naam ya link likhein, jaise "photos/tiger.jpg"
+const photos = [
+  {title:"Forest morning", cat:"Wildlife", src:""},
+  {title:"Waiting heron", cat:"Wildlife", src:""},
+  {title:"Market day", cat:"Street", src:""},
+  {title:"Rainy crossing", cat:"Street", src:""},
+  {title:"Misty valley", cat:"Landscape", src:""},
+  {title:"Evening ridge", cat:"Landscape", src:""}
+];
+const tones = {Wildlife:"linear-gradient(160deg,#8a7a45,#2f4a2c)", Street:"linear-gradient(160deg,#8a6a60,#33333f)", Landscape:"linear-gradient(160deg,#7fa3ad,#24463f)"};
+const bg = p => p.src ? `url("${p.src}")` : tones[p.cat];
+const $ = id => document.getElementById(id);
+function show(cat){
+  $("grid").replaceChildren(...photos.filter(p => cat === "All" || p.cat === cat).map(p => {
+    const b = document.createElement("button");
+    b.className = "photo"; b.textContent = p.title; b.style.backgroundImage = bg(p);
+    b.onclick = () => { $("big").style.backgroundImage = bg(p); $("cap").textContent = p.title + ", " + p.cat; $("view").showModal(); };
+    return b;
+  }));
+  [...$("filters").children].forEach(c => c.setAttribute("aria-pressed", c.textContent === cat));
+}
+["All","Wildlife","Street","Landscape"].forEach(c => {
+  const b = document.createElement("button");
+  b.className = "chip"; b.textContent = c; b.onclick = () => show(c);
+  $("filters").append(b);
+});
+show("All");
+</script>
+</body>
+</html>
